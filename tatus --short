@@ -1,0 +1,103 @@
+[1mdiff --git a/app.py b/app.py[m
+[1mindex c278d03..1241f9f 100644[m
+[1m--- a/app.py[m
+[1m+++ b/app.py[m
+[36m@@ -1,4 +1,4 @@[m
+[31m-[m
+[32m+[m[32m﻿[m
+ from pathlib import Path[m
+ [m
+ import joblib[m
+[36m@@ -25,7 +25,7 @@[m [mMODEL_PATHS = {[m
+ # --------------------------------------------------[m
+ st.set_page_config([m
+     page_title="Network IDS | Security Dashboard",[m
+[31m-    page_icon="🛡️",[m
+[32m+[m[32m    page_icon="ðŸ›¡ï¸",[m
+     layout="wide",[m
+     initial_sidebar_state="expanded",[m
+ )[m
+[36m@@ -79,7 +79,7 @@[m [mdef get_model(model_name: str):[m
+ # Sidebar[m
+ # --------------------------------------------------[m
+ with st.sidebar:[m
+[31m-    st.title("🛡️ Network IDS")[m
+[32m+[m[32m    st.title("ðŸ›¡ï¸ Network IDS")[m
+     st.caption("Machine Learning Intrusion Detection")[m
+     st.divider()[m
+ [m
+[36m@@ -140,7 +140,7 @@[m [mif page == "Dashboard":[m
+ [m
+     st.dataframe([m
+         comparison,[m
+[31m-        use_container_width=True,[m
+[32m+[m[32m        width="stretch",[m
+         hide_index=True,[m
+     )[m
+ [m
+[36m@@ -157,11 +157,11 @@[m [mif page == "Dashboard":[m
+ [m
+     report_images = [[m
+         ([m
+[31m-            "Decision Tree — Confusion Matrix",[m
+[32m+[m[32m            "Decision Tree â€” Confusion Matrix",[m
+             REPORTS_DIR / "decision_tree_confusion_matrix.png",[m
+         ),[m
+         ([m
+[31m-            "Decision Tree — Normalized Confusion Matrix",[m
+[32m+[m[32m            "Decision Tree â€” Normalized Confusion Matrix",[m
+             REPORTS_DIR / "decision_tree_confusion_matrix_normalized.png",[m
+         ),[m
+     ][m
+[36m@@ -170,7 +170,7 @@[m [mif page == "Dashboard":[m
+         with col:[m
+             st.markdown(f"**{title}**")[m
+             if image_path.exists():[m
+[31m-                st.image(str(image_path), use_container_width=True)[m
+[32m+[m[32m                st.image(str(image_path), width="stretch")[m
+             else:[m
+                 st.warning(f"Report image not found: {image_path.name}")[m
+ [m
+[36m@@ -193,7 +193,7 @@[m [mif page == "Dashboard":[m
+         with col:[m
+             st.markdown(f"**{title}**")[m
+             if image_path.exists():[m
+[31m-                st.image(str(image_path), use_container_width=True)[m
+[32m+[m[32m                st.image(str(image_path), width="stretch")[m
+             else:[m
+                 st.warning(f"Report image not found: {image_path.name}")[m
+ [m
+[36m@@ -220,7 +220,7 @@[m [melif page == "Analyze CSV":[m
+     expected_features = list(model.feature_names_in_)[m
+ [m
+     st.caption([m
+[31m-        f"Selected model: {selected_model} · "[m
+[32m+[m[32m        f"Selected model: {selected_model} Â· "[m
+         f"Expected input features: {len(expected_features)}"[m
+     )[m
+ [m
+[36m@@ -247,8 +247,8 @@[m [melif page == "Analyze CSV":[m
+             st.stop()[m
+ [m
+         st.subheader("Uploaded data")[m
+[31m-        st.write(f"Rows: **{len(data):,}** · Columns: **{len(data.columns):,}**")[m
+[31m-        st.dataframe(data.head(10), use_container_width=True)[m
+[32m+[m[32m        st.write(f"Rows: **{len(data):,}** Â· Columns: **{len(data.columns):,}**")[m
+[32m+[m[32m        st.dataframe(data.head(10), width="stretch")[m
+ [m
+         missing_features = [[m
+             feature[m
+[36m@@ -450,7 +450,7 @@[m [melif page == "Analyze CSV":[m
+ [m
+             st.dataframe([m
+                 visible_results.head(1000),[m
+[31m-                use_container_width=True,[m
+[32m+[m[32m                width="stretch",[m
+                 hide_index=True,[m
+             )[m
+ [m
+[36m@@ -475,3 +475,4 @@[m [melif page == "Analyze CSV":[m
+                 "occurred. Performance on traffic types outside the training "[m
+                 "classes is not guaranteed."[m
+             )[m
+[41m+[m

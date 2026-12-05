@@ -1,4 +1,4 @@
-
+﻿
 from pathlib import Path
 
 import joblib
@@ -25,7 +25,7 @@ MODEL_PATHS = {
 # --------------------------------------------------
 st.set_page_config(
     page_title="Network IDS | Security Dashboard",
-    page_icon="🛡️",
+    page_icon="ðŸ›¡ï¸",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -79,7 +79,7 @@ def get_model(model_name: str):
 # Sidebar
 # --------------------------------------------------
 with st.sidebar:
-    st.title("🛡️ Network IDS")
+    st.title("ðŸ›¡ï¸ Network IDS")
     st.caption("Machine Learning Intrusion Detection")
     st.divider()
 
@@ -140,7 +140,7 @@ if page == "Dashboard":
 
     st.dataframe(
         comparison,
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 
@@ -157,11 +157,11 @@ if page == "Dashboard":
 
     report_images = [
         (
-            "Decision Tree — Confusion Matrix",
+            "Decision Tree â€” Confusion Matrix",
             REPORTS_DIR / "decision_tree_confusion_matrix.png",
         ),
         (
-            "Decision Tree — Normalized Confusion Matrix",
+            "Decision Tree â€” Normalized Confusion Matrix",
             REPORTS_DIR / "decision_tree_confusion_matrix_normalized.png",
         ),
     ]
@@ -170,7 +170,7 @@ if page == "Dashboard":
         with col:
             st.markdown(f"**{title}**")
             if image_path.exists():
-                st.image(str(image_path), use_container_width=True)
+                st.image(str(image_path), width="stretch")
             else:
                 st.warning(f"Report image not found: {image_path.name}")
 
@@ -193,7 +193,7 @@ if page == "Dashboard":
         with col:
             st.markdown(f"**{title}**")
             if image_path.exists():
-                st.image(str(image_path), use_container_width=True)
+                st.image(str(image_path), width="stretch")
             else:
                 st.warning(f"Report image not found: {image_path.name}")
 
@@ -220,7 +220,7 @@ elif page == "Analyze CSV":
     expected_features = list(model.feature_names_in_)
 
     st.caption(
-        f"Selected model: {selected_model} · "
+        f"Selected model: {selected_model} Â· "
         f"Expected input features: {len(expected_features)}"
     )
 
@@ -247,8 +247,8 @@ elif page == "Analyze CSV":
             st.stop()
 
         st.subheader("Uploaded data")
-        st.write(f"Rows: **{len(data):,}** · Columns: **{len(data.columns):,}**")
-        st.dataframe(data.head(10), use_container_width=True)
+        st.write(f"Rows: **{len(data):,}** Â· Columns: **{len(data.columns):,}**")
+        st.dataframe(data.head(10), width="stretch")
 
         missing_features = [
             feature
@@ -450,7 +450,7 @@ elif page == "Analyze CSV":
 
             st.dataframe(
                 visible_results.head(1000),
-                use_container_width=True,
+                width="stretch",
                 hide_index=True,
             )
 
@@ -475,3 +475,4 @@ elif page == "Analyze CSV":
                 "occurred. Performance on traffic types outside the training "
                 "classes is not guaranteed."
             )
+
