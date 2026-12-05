@@ -2,6 +2,8 @@
 from pathlib import Path
 import pandas as pd
 
+
+# this code is to check and clean duplicates in the data 
 input_file = Path(
     "data/processed/multiclass_clean.csv"
 )
