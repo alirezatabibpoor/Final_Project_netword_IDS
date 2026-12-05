@@ -2,6 +2,7 @@
 import pandas as pd
 from pathlib import Path
 
+#analyzing labels
 data_dir = Path(
     "data/raw/MachineLearningCSV/MachineLearningCVE"
 )
