@@ -16,7 +16,6 @@ feature_columns = [
     if column != "Label"
 ]
 
-# محاسبه شناسه برای ترکیب ویژگی‌های هر ردیف
 train_hashes = pd.util.hash_pandas_object(
     train_df[feature_columns],
     index=False
@@ -27,10 +26,8 @@ test_hashes = pd.util.hash_pandas_object(
     index=False
 )
 
-# شناسه‌های موجود در آموزش
 train_hash_set = set(train_hashes)
 
-# شمارش نمونه‌های آزمون که ویژگی‌هایشان در آموزش هم وجود دارد
 overlap_count = int(test_hashes.isin(train_hash_set).sum())
 
 print(f"Training rows: {len(train_df):,}")

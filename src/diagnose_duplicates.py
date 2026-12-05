@@ -14,7 +14,6 @@ feature_columns = [
     if column != "Label"
 ]
 
-# شناسه گروهی برای هر ترکیب دقیق از ویژگی‌ها
 feature_hash = pd.util.hash_pandas_object(
     df[feature_columns],
     index=False
@@ -22,12 +21,10 @@ feature_hash = pd.util.hash_pandas_object(
 
 df["_feature_hash"] = feature_hash
 
-# تعداد گروه‌های دارای ویژگی‌های یکسان
 group_sizes = df.groupby("_feature_hash").size()
 
 duplicate_groups = group_sizes[group_sizes > 1]
 
-# بررسی اینکه آیا یک گروه ویژگی، چند برچسب متفاوت دارد
 labels_per_group = df.groupby("_feature_hash")["Label"].nunique()
 
 conflicting_groups = labels_per_group[labels_per_group > 1]

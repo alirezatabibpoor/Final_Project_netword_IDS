@@ -18,18 +18,15 @@ missing_values = {}
 infinite_values = {}
 
 for chunk in pd.read_csv(file_path, chunksize=50_000, low_memory=False):
-    # استانداردسازی نام ستون‌ها و برچسب‌ها
     chunk.columns = chunk.columns.str.strip()
     chunk["Label"] = chunk["Label"].astype(str).str.strip()
 
     total_rows += len(chunk)
 
-    # شمارش برچسب‌ها
     counts = chunk["Label"].value_counts()
     for label, count in counts.items():
         label_counts[label] = label_counts.get(label, 0) + int(count)
 
-    # بررسی مقادیر گمشده و بی‌نهایت در ویژگی‌های عددی
     features = chunk.drop(columns=["Label"])
 
     for column in features.columns:

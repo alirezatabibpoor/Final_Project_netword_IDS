@@ -16,18 +16,13 @@ print("Loading PortScan dataset and trained model...")
 df = pd.read_csv(data_path)
 model = load(model_path)
 
-# همان ویژگی‌هایی که مدل هنگام آموزش استفاده کرده است
 feature_columns = list(model.feature_names_in_)
 
 X_test = df[feature_columns]
 y_actual = df["Label"].str.strip()
 
-# پیش‌بینی مدل: BENIGN یا DDoS
 y_pred = model.predict(X_test)
 
-# برای این آزمایش، هر دو DDoS پیش‌بینی‌شده و PortScan واقعی
-# در گروه کلی «حمله» قرار می‌گیرند.
-# این تبدیل فقط برای ارزیابی دودویی است.
 y_actual_binary = y_actual.map({
     "BENIGN": "BENIGN",
     "PortScan": "ATTACK"

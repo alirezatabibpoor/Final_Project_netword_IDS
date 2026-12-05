@@ -28,14 +28,12 @@ for filename in selected_files:
         print("ERROR: File not found!")
         continue
 
-    # فقط نام ستون‌ها و پنج ردیف نمونه را می‌خوانیم
     df = pd.read_csv(
         file_path,
         nrows=5,
         low_memory=False
     )
 
-    # یکسان‌سازی فاصله‌های ابتدا و انتهای نام ستون‌ها
     df.columns = df.columns.str.strip()
 
     print(f"Columns: {len(df.columns)}")

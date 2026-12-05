@@ -11,8 +11,6 @@ df = pd.read_csv(input_path)
 
 original_rows = len(df)
 
-# چون هیچ گروهی برچسب متناقض ندارد،
-# نگه‌داشتن یک نمونه از هر بردار ویژگی کافی است.
 df = df.drop_duplicates(
     subset=[column for column in df.columns if column != "Label"],
     keep="first"

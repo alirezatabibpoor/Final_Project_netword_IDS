@@ -14,33 +14,26 @@ output_path = Path("data/processed/portscan_clean.csv")
 print("Preparing PortScan dataset...")
 print("-" * 50)
 
-# خواندن داده‌ها
 df = pd.read_csv(input_path, low_memory=False)
 
-# یکسان‌سازی نام ستون‌ها و برچسب‌ها
 df.columns = df.columns.str.strip()
 df["Label"] = df["Label"].astype(str).str.strip()
 
 original_rows = len(df)
 
-# تبدیل ویژگی‌ها به مقادیر عددی
 feature_columns = [col for col in df.columns if col != "Label"]
 
 for column in feature_columns:
     df[column] = pd.to_numeric(df[column], errors="coerce")
 
-# تبدیل مقادیر بی‌نهایت به مقدار گمشده
 df[feature_columns] = df[feature_columns].replace(
     [np.inf, -np.inf],
     np.nan
 )
 
-# حذف ردیف‌هایی که ویژگی نامعتبر یا گمشده دارند
 df = df.dropna(subset=feature_columns)
 
-# حذف نمونه‌های کاملاً تکراری از نظر ویژگی‌ها
-# برچسب نیز حفظ می‌شود و ردیف‌های دارای برچسب متفاوت
-# صرفاً به دلیل یکسان بودن ویژگی‌ها حذف نمی‌شوند.
+
 df = df.drop_duplicates()
 
 output_path.parent.mkdir(parents=True, exist_ok=True)

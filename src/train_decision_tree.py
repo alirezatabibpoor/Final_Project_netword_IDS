@@ -54,12 +54,10 @@ print(report)
 print("Confusion Matrix (BENIGN, DDoS):")
 print(matrix)
 
-# ذخیره مدل
 model_path = Path("models/decision_tree.joblib")
 model_path.parent.mkdir(parents=True, exist_ok=True)
 dump(model, model_path)
 
-# ذخیره گزارش
 report_path = Path("reports/decision_tree_report.txt")
 report_path.parent.mkdir(parents=True, exist_ok=True)
 

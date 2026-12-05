@@ -3,7 +3,6 @@ import pandas as pd
 from pathlib import Path
 from sklearn.model_selection import train_test_split
 
-# مسیر فایل ورودی و خروجی
 input_path = Path("data/processed/ddos_deduplicated.csv")
 train_path = Path("data/processed/ddos_train.csv")
 test_path = Path("data/processed/ddos_test.csv")
@@ -12,13 +11,11 @@ print("Loading deduplicated dataset...")
 
 df = pd.read_csv(input_path)
 
-# جدا کردن ویژگی‌ها از برچسب
 X = df.drop(columns=["Label"])
 y = df["Label"]
 
 print(f"Total rows: {len(df):,}")
 
-# تقسیم داده‌ها به آموزش و آزمون
 X_train, X_test, y_train, y_test = train_test_split(
     X,
     y,
@@ -27,14 +24,12 @@ X_train, X_test, y_train, y_test = train_test_split(
     stratify=y
 )
 
-# بازسازی دیتافریم‌ها
 train_df = X_train.copy()
 train_df["Label"] = y_train
 
 test_df = X_test.copy()
 test_df["Label"] = y_test
 
-# ذخیره فایل‌ها
 train_path.parent.mkdir(parents=True, exist_ok=True)
 
 train_df.to_csv(train_path, index=False)

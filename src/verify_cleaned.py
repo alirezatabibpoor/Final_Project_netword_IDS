@@ -16,17 +16,14 @@ infinity_counts = {}
 for chunk in pd.read_csv(file_path, chunksize=100_000):
     total_rows += len(chunk)
 
-    # بررسی توزیع برچسب‌ها
     for label, count in chunk["Label"].value_counts().items():
         label_counts[label] = label_counts.get(label, 0) + int(count)
 
-    # شمارش مقادیر خالی
     for column, count in chunk.isnull().sum().items():
         missing_counts[column] = (
             missing_counts.get(column, 0) + int(count)
         )
 
-    # شمارش مقادیر بی‌نهایت در ستون‌های عددی
     numeric_data = chunk.select_dtypes(include=[np.number])
     for column, count in np.isinf(numeric_data).sum().items():
         infinity_counts[column] = (

@@ -11,7 +11,6 @@ print("Loading feature importance data...")
 
 df = pd.read_csv(input_path)
 
-# انتخاب 15 ویژگی مهم
 top_features = df.head(15).sort_values(
     by="Importance",
     ascending=True

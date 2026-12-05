@@ -15,14 +15,12 @@ model = joblib.load(model_path)
 
 print("Loading feature names...")
 
-# فقط نام ستون‌ها را لازم داریم
 columns = pd.read_csv(train_path, nrows=0).columns
 feature_names = [
     column for column in columns
     if column != "Label"
 ]
 
-# استخراج اهمیت ویژگی‌ها از مدل
 importance_values = model.feature_importances_
 
 importance_df = pd.DataFrame({

@@ -19,28 +19,23 @@ removed_rows = 0
 saved_rows = 0
 first_chunk = True
 
-# فایل خروجی قبلی را حذف می‌کنیم تا داده‌ها تکراری نشوند.
 if output_path.exists():
     output_path.unlink()
 
 for chunk in pd.read_csv(input_path, chunksize=100_000):
-    # استانداردسازی نام ستون‌ها و برچسب‌ها
     chunk.columns = chunk.columns.str.strip()
     chunk["Label"] = chunk["Label"].astype(str).str.strip()
 
     total_rows += len(chunk)
 
-    # تبدیل مقادیر مثبت و منفی بی‌نهایت به مقدار خالی
     chunk = chunk.replace([np.inf, -np.inf], np.nan)
 
-    # حذف ردیف‌هایی که حداقل یک مقدار خالی دارند
     before = len(chunk)
     chunk = chunk.dropna()
     removed_rows += before - len(chunk)
 
     saved_rows += len(chunk)
 
-    # ذخیره تدریجی داده‌های پاک‌سازی‌شده
     chunk.to_csv(
         output_path,
         mode="w" if first_chunk else "a",
