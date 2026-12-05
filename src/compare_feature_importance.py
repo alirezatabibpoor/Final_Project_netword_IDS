@@ -1,6 +1,6 @@
 import pandas as pd
 from pathlib import Path
-
+# this code is to compare features 
 dt_path = Path("reports/decision_tree_feature_importance.csv")
 rf_path = Path("reports/random_forest_feature_importance.csv")
 output_path = Path("reports/feature_importance_comparison.csv")
