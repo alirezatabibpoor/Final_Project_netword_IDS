@@ -8,6 +8,8 @@ from sklearn.metrics import (
     confusion_matrix
 )
 
+#evaluating portscans
+
 data_path = Path("data/processed/portscan_clean.csv")
 model_path = Path("models/random_forest.joblib")
 

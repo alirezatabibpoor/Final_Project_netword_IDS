@@ -12,7 +12,7 @@ from sklearn.metrics import (
     confusion_matrix,
     f1_score,
 )
-
+#training baselines
 train_file = Path("data/processed/multiclass_train.csv")
 test_file = Path("data/processed/multiclass_test.csv")
 
